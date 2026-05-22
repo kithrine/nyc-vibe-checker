@@ -97,11 +97,20 @@ export default function App() {
       </div>
 
       {/* Main panel */}
-      <main className="flex-1 flex flex-col min-w-0 p-4 lg:p-6 pt-20 lg:pt-4 overflow-y-auto">
+      <main className="flex-1 flex flex-col min-w-0 p-4 lg:p-6 pt-8 lg:pt-6 overflow-y-auto">
 
         {/* Page header + controls */}
         <header className="mb-4">
-          <h1 className="text-[var(--text-primary)] font-black text-base lg:text-lg mb-0.5 tracking-tight">
+          <h1
+            className="mb-0.5 font-semibold"
+            style={{
+              color: 'var(--heading-color)',
+              marginTop: 0,
+              marginBottom: '0.6rem',
+              fontSize: '2rem',
+              lineHeight: '1.05',
+            }}
+          >
             Neighborhood Vibe Checker
           </h1>
           <p className="text-[var(--text-muted)] text-xs mb-4">
@@ -130,7 +139,10 @@ export default function App() {
           <p className="text-[var(--text-muted)] text-sm font-semibold uppercase tracking-widest mb-1">
             {toTitleCase(borough)}
           </p>
-          <h2 className="text-[var(--text-primary)] font-black uppercase leading-none tracking-tight text-4xl md:text-5xl lg:text-6xl mb-3">
+          <h2
+            className="font-black uppercase leading-none tracking-tight text-4xl md:text-5xl lg:text-6xl mb-3"
+            style={{ color: 'var(--text-primary)' }}
+          >
             {day}
           </h2>
 
