@@ -22,7 +22,7 @@ const complaintsQuery = db.prepare(`
   WHERE borough = ? AND created_day_of_week = ?
   GROUP BY complaint_type
   ORDER BY total DESC
-  LIMIT 10
+  LIMIT 17
 `);
 
 const peakHourQuery = db.prepare(`
