@@ -238,9 +238,35 @@ export default defineConfig({
 
 ---
 
+## Responsive Layout
+
+Three breakpoints:
+
+| Breakpoint | Layout |
+|---|---|
+| `lg` (≥1024px) | Full 3-column: sidebar (200px) + main panel (flex-1) + chart panel (~420px) |
+| `md` (768–1023px) | Sidebar hidden, top nav bar instead; main + chart side-by-side |
+| `< md` | Single column: top nav bar, main panel stacked above chart panel |
+
+**Sidebar → top nav on mobile/tablet:**
+- Sidebar is `hidden lg:flex`
+- A top bar appears `flex lg:hidden` with the NYC Vibe Checker logo left + hamburger/icon row right (nav items as icons only, no labels)
+
+**Main panel:**
+- Borough + day display text: `text-3xl md:text-5xl lg:text-6xl`
+- VibeCards: `grid-cols-1 sm:grid-cols-3`
+
+**Chart panel:**
+- On `< md`: full width, placed below main panel, chart height reduces to 280px
+- On `md`: side-by-side with main, chart height 320px
+- On `lg`: full height panel, chart height 380px
+
+**Skyline SVG:** always full width of its container, scales naturally.
+
+---
+
 ## Out of Scope
 
 - Functional Compare Days, All Boroughs, About pages
 - Persisting theme preference to localStorage
-- Mobile/responsive layout
 - Animations beyond the squiggle draw
