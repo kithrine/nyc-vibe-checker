@@ -1,6 +1,9 @@
 {
   "name": "nyc-vibe-checker-server",
   "version": "1.0.0",
+  "engines": {
+    "node": ">=22.5.0"
+  },
   "type": "commonjs",
   "scripts": {
     "start": "node index.js",

@@ -21,6 +21,7 @@ function App() {
   useEffect(() => {
     setLoading(true)
     setError(null)
+    setData(null)
     fetch(`/api/vibe?borough=${encodeURIComponent(borough)}&day=${encodeURIComponent(day)}`)
       .then(r => {
         if (!r.ok) throw new Error('Request failed')
