@@ -43,17 +43,17 @@ export default function ChartPanel({ complaints, loading }) {
       </div>
 
       {/* Chart */}
-      <div className="flex-1 min-h-0">
+      <div className="flex-1 overflow-y-auto min-h-0">
         {loading || !complaints ? (
-          <div className="h-full flex items-center justify-center text-[var(--text-muted)] text-sm">
+          <div className="h-32 flex items-center justify-center text-[var(--text-muted)] text-sm">
             Loading…
           </div>
         ) : (
-          <ResponsiveContainer width="100%" height="100%">
+          <ResponsiveContainer width="100%" height={chartData.length * 36}>
             <BarChart
               layout="vertical"
               data={chartData}
-              margin={{ top: 4, right: 44, left: 4, bottom: 4 }}
+              margin={{ top: 2, right: 44, left: 4, bottom: 2 }}
             >
               <XAxis type="number" hide />
               <YAxis
@@ -63,6 +63,7 @@ export default function ChartPanel({ complaints, loading }) {
                 tick={{ fontSize: 11, fill: 'var(--text-muted)' }}
                 axisLine={false}
                 tickLine={false}
+                interval={0}
               />
               <Tooltip
                 contentStyle={{
@@ -74,7 +75,7 @@ export default function ChartPanel({ complaints, loading }) {
                 }}
                 cursor={{ fill: 'var(--bg-panel-hover)' }}
               />
-              <Bar dataKey="total" radius={[0, 4, 4, 0]}>
+              <Bar dataKey="total" radius={[0, 4, 4, 0]} barSize={18}>
                 {chartData.map((_, i) => (
                   <Cell
                     key={i}

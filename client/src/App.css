@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+}
+
 :root {
   --bg-base: #1c1713;
   --bg-sidebar: #141210;

@@ -70,7 +70,7 @@ export default function App() {
   const dayOptions     = DAYS.map(d => ({ value: d, label: d }))
 
   return (
-    <div className={`${theme} flex min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)]`}>
+    <div className={`${theme} flex w-full min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)]`}>
 
       {/* Sidebar — hidden below lg */}
       <Sidebar
@@ -97,17 +97,17 @@ export default function App() {
       </div>
 
       {/* Main panel */}
-      <main className="flex-1 flex flex-col min-w-0 p-6 lg:p-8 pt-20 lg:pt-8 overflow-y-auto">
+      <main className="flex-1 flex flex-col min-w-0 p-4 lg:p-6 pt-20 lg:pt-4 overflow-y-auto">
 
         {/* Page header + controls */}
-        <header className="mb-8">
-          <h1 className="text-[var(--text-primary)] font-black text-xl lg:text-2xl mb-1 tracking-tight">
+        <header className="mb-4">
+          <h1 className="text-[var(--text-primary)] font-black text-base lg:text-lg mb-0.5 tracking-tight">
             Neighborhood Vibe Checker
           </h1>
-          <p className="text-[var(--text-muted)] text-sm mb-5">
+          <p className="text-[var(--text-muted)] text-xs mb-4">
             See what's bothering New Yorkers, by borough and day
           </p>
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap gap-4 justify-center">
             <SelectField
               id="borough-select"
               label="Borough"
@@ -130,7 +130,7 @@ export default function App() {
           <p className="text-[var(--text-muted)] text-sm font-semibold uppercase tracking-widest mb-1">
             {toTitleCase(borough)}
           </p>
-          <h2 className="text-[var(--text-primary)] font-black uppercase leading-none tracking-tight text-5xl md:text-6xl lg:text-7xl mb-3">
+          <h2 className="text-[var(--text-primary)] font-black uppercase leading-none tracking-tight text-4xl md:text-5xl lg:text-6xl mb-3">
             {day}
           </h2>
 
