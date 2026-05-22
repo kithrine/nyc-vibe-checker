@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { vi, beforeEach, test, expect, describe } from 'vitest'
+import { vi, afterEach, beforeEach, test, expect } from 'vitest'
 import App from './App'
 
 const mockData = {
@@ -21,10 +21,13 @@ beforeEach(() => {
   })
 })
 
-test('renders borough and day dropdowns', () => {
+afterEach(() => vi.clearAllMocks())
+
+test('renders borough and day dropdowns', async () => {
   render(<App />)
   expect(screen.getByLabelText(/borough/i)).toBeInTheDocument()
   expect(screen.getByLabelText(/day/i)).toBeInTheDocument()
+  await waitFor(() => screen.getByText(/Friday vibe/))
 })
 
 test('shows headline after data loads', async () => {
