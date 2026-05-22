@@ -1,0 +1,13 @@
+# Server
+server/node_modules/
+
+# Database (already in project root, don't ignore it — it needs to be tracked)
+# nyc_311_2023.db  <- leave this commented out so we DO track the db
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.local
